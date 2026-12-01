@@ -1,0 +1,14 @@
+# Секретный файл с API-ключом — не загружаем в GitHub
+.env
+.env.local
+
+# Установленные библиотеки и сборка (создаются командами npm)
+node_modules/
+dist/
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.zip
