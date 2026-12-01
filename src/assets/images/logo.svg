@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Study Journey">
+  <circle cx="32" cy="32" r="31" fill="#ffffff"/>
+  <g fill="none" stroke="#0f1f4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="13" r="4.5" fill="#ff6b35" stroke="none"/>
+    <path d="M34 21 L28 34 L36 40 L34 52"/>
+    <path d="M28 34 L20 44"/>
+    <path d="M33 23 L42 29 L48 26"/>
+    <path d="M33 23 L24 25 L19 31"/>
+  </g>
+  <path d="M10 56 H54" stroke="#ff6b35" stroke-width="3" stroke-dasharray="4 4"/>
+</svg>
