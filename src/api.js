@@ -1,8 +1,8 @@
 /*
-  Student Names: Aisha Sapargali, Arailym Syzdyk, Ulbala Abitay
-  Student IDs: 240116079, 240116005, 240116060
+  Student Names: [Ай — полное имя], [Ар — полное имя], [Ул — полное имя]
+  Student IDs: [ID], [ID], [ID]
   Course: PED 379 — Web Programming
-  Section: 04-P
+  Section: [Section number]
   Assignment: Midterm 2 Project
 */
 
@@ -10,7 +10,7 @@
 
 // Настройки берутся из файла .env (он не загружается в GitHub)
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-const MODEL = import.meta.env.VITE_GEMINI_MODEL || "gemini-3.8-flash";
+const MODELS = [...new Set([import.meta.env.VITE_GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-3.8-flash"])];
 
 export const hasApiKey = Boolean(API_KEY);
 
@@ -25,22 +25,42 @@ function buildPrompt(city) {
   );
 }
 
-// Запрос к Google Gemini API
+// Оба интерфейса используют одни и те же правила повторов и выбора модели.
+export async function geminiRequest(body) {
+  let lastError;
+  for (const model of MODELS) {
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let response;
+      try {
+        response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(20000)
+        });
+        if (response.ok) return await response.json();
+      } catch (error) {
+        lastError = error;
+        break;
+      }
+
+      const status = response.status;
+      lastError = new Error("Gemini HTTP " + status);
+      // Квота или недоступная модель: сразу пробуем запасную.
+      if (status === 429 || status === 404) break;
+      if (status < 500) throw lastError;
+      if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+  }
+  throw lastError;
+}
+
 async function askGemini(prompt) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": API_KEY
-    },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: "application/json", temperature: 0 }
-    })
+  const data = await geminiRequest({
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: "application/json", temperature: 0 }
   });
-  if (!response.ok) throw new Error("HTTP " + response.status);
-  const data = await response.json();
   const parts = data.candidates?.[0]?.content?.parts || [];
   return parts.find((part) => part.text && !part.thought)?.text;
 }
