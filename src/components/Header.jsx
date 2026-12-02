@@ -6,7 +6,7 @@
   Assignment: Midterm 2 Project
 */
 
-import logo from "../assets/images/logo.svg";
+import logo from "../../assets/images/logo.svg";
 
 // Шапка сайта с логотипом и меню
 export default function Header() {
