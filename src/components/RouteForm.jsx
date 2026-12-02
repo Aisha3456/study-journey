@@ -1,21 +1,30 @@
 /*
-  Student Names: Aisha Sapargali, Arailym Syzdyk, Ulbala Abitay
+  Student Names: Sapargali Aisha, Syzdyk Araylym, Ulbala Abitay
   Student IDs: 240116079, 240116005, 240116060
   Course: PED 379 — Web Programming
   Section: 04-P
   Assignment: Midterm 2 Project
 */
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SPEEDS, validateForm } from "../utils.js";
 
 // Карточка 1: форма «Спланируй маршрут»
 // onValidSubmit — функция из App, которую вызываем, когда данные верные
-export default function RouteForm({ onValidSubmit, isLoading }) {
+// prefill — данные от ИИ-агента: когда они приходят, форма заполняется сама
+export default function RouteForm({ onValidSubmit, isLoading, prefill }) {
   // Значения полей (управляемые поля React)
   const [values, setValues] = useState({ name: "", city: "", mode: "", demo: false });
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState({ text: "", type: "" });
+
+  // Когда агент прислал данные — показываем их в полях формы
+  useEffect(() => {
+    if (!prefill) return;
+    setValues({ name: prefill.name, city: prefill.city, mode: prefill.mode, demo: prefill.demo });
+    setErrors({});
+    setMessage({ text: "Форму заполнил ИИ-агент ✨", type: "success" });
+  }, [prefill]);
 
   // Один обработчик для всех полей: меняем нужное свойство по атрибуту name
   function handleChange(event) {
