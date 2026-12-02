@@ -1,8 +1,8 @@
 <!--
-  Student Names: [Ай — полное имя], [Ар — полное имя], [Ул — полное имя]
-  Student IDs: [ID], [ID], [ID]
+  Student Names: Sapargali Aisha, Syzdyk Araylym, Ulbala Abitay
+  Student IDs: 240116079, 240116005, 240116060
   Course: PED 379 — Web Programming
-  Section: [Section number]
+  Section: 04-P
   Assignment: Midterm 2 Project
 -->
 
