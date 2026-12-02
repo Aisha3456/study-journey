@@ -1,5 +1,5 @@
 /*
-  Student Names: Aisha Sapargali, Arailym Syzdyk, Ulbala Abitay
+  Student Names: Sapargali Aisha, Syzdyk Araylym, Ulbala Abitay
   Student IDs: 240116079, 240116005, 240116060
   Course: PED 379 — Web Programming
   Section: 04-P
